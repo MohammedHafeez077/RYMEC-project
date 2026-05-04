@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coco Factory</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="#home" aria-label="Coco Factory home">
+            <span class="brand-mark">CF</span>
+            <span>Coco Factory</span>
+        </a>
+        <button class="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false" id="mobile-menu-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <nav class="main-nav" aria-label="Primary navigation" id="main-nav">
+            <a href="#shop">Shop</a>
+            <a href="#gifts">Gifts</a>
+            <a href="#story">Our Story</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <button class="cart-toggle" type="button" aria-label="Open cart">
+            <span>Cart (</span>
+            <strong id="cart-count">0</strong>
+            <span>)</span>
+        </button>
+    </header>
+  <main>
+    <section class="hero" id="home" aria-label="Hero section">
+      <h1>Welcome to the World of Chocolates</h1>
+      <p>Chocolates are good for mood refreshment and heart health. Dark chocolates have many health benefits, as doctors suggest.</p>
+      <p>Indulge in our exquisite collection, crafted with passion and care.</p>
+      <a href="#shop" class="btn">Shop Now</a>
+    </section>
+    <section id="story" class="section story">
+      <h2>Our Story</h2>
+      <div class="blue-box">
+        <p>At Coco Factory, we craft premium chocolates using the finest cocoa beans sourced sustainably. Our passion for flavor drives us to create delightful treats for every occasion.</p>
+      </div>
+    </section>
+
+    <section id="shop" class="section shop">
+      <h2>Our Products</h2>
+      
+      <!-- Shop Controls -->
+      <div class="shop-controls">
+        <div class="control-group">
+          <label for="type-filter">Filter by Type:</label>
+          <select id="type-filter">
+            <option value="">All</option>
+            <option value="dark">Dark</option>
+            <option value="milk">Milk</option>
+            <option value="white">White</option>
+            <option value="special">Special</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="search-input">Search:</label>
+          <input type="text" id="search-input" placeholder="Search chocolates...">
+        </div>
+        <button id="clear-filters" class="btn-secondary">Clear Filters</button>
+      </div>
+      
+      <div id="products-container" class="shop-container">
+        <!-- Products will be loaded dynamically here -->
+      </div>
+    </section>
+
+    <section id="gifts" class="section">
+      <h2>Gifts</h2>
+      <p>Perfect gift boxes for your loved ones.</p>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <p>Email: info@cocofactory.com</p>
+    </section>
+
+    <footer>
+      <p>&copy; 2024 Coco Factory. All rights reserved.</p>
+    </footer>
+  </main>
+</body>
+</html>
