@@ -37,7 +37,8 @@ function addToCart(productId) {
 // Fetch products from API
 async function fetchProducts() {
   try {
-    const response = await fetch('/api/products');
+    const response = await fetch(location.hostname.endsWith('.github.io') ? './products.json' : '/api/products');
+    if (!response.ok) throw new Error('Product request failed');
     products = await response.json();
     renderProducts(products);
   } catch (error) {
@@ -224,6 +225,10 @@ function showCheckoutForm() {
 
 // Perform checkout with form data
 async function performCheckout() {
+  if (location.hostname.endsWith('.github.io')) {
+    alert('Portfolio demo only: no orders or payments are processed.');
+    return;
+  }
   const form = document.getElementById('checkout-form');
   if (!form.checkValidity()) {
     form.reportValidity();
@@ -265,30 +270,6 @@ async function performCheckout() {
 // Checkout function (legacy - kept for now)
 async function checkout() {
   performCheckout();
-}
-  if (cart.length === 0) return;
-
-  try {
-    const total = cart.reduce((sum, item) => sum + (item.discountedPrice * item.quantity), 0);
-    const response = await fetch('/api/checkout', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ cart, total })
-    });
-
-    if (response.ok) {
-      showSuccessToast('Order placed successfully with discounts applied! Thank you for your purchase.');
-      cart = [];
-      localStorage.removeItem('cart');
-      updateCartCount();
-      toggleCart(); // Close modal
-    } else {
-      alert('Checkout failed. Please try again.');
-    }
-  } catch (error) {
-    console.error('Checkout error:', error);
-    alert('Checkout failed. Please check if server is running.');
-  }
 }
 
 // Show success toast
